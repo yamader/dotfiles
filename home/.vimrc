@@ -1,5 +1,6 @@
 " visual options
 sy enable
+se colorcolumn=80
 se guicursor=
 se laststatus=0 "cmdheight=0
 se list listchars=tab:>\ ,trail:-,extends:>,precedes:<,nbsp:+
