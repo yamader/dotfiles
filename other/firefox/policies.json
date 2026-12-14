@@ -1,0 +1,10 @@
+{
+  "policies": {
+    "Preferences": {
+      "browser.nova.enabled": {
+        "Value": false,
+        "Status": "locked"
+      }
+    }
+  }
+}
