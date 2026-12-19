@@ -34,7 +34,7 @@ vim.api.nvim_create_autocmd({ 'FileType' }, {
 })
 
 -- disable editorconfig tabstop
-local ec = require('editorconfig')
+local ec = require 'editorconfig'
 local orig_indent_size = ec.properties.indent_size
 ec.properties.tab_width = function() end
 ec.properties.indent_size = function(buf, val, opts)

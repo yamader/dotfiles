@@ -6,10 +6,10 @@ require('tree-sitter-manager').setup {
 }
 
 -- for indent
-vim.api.nvim_create_autocmd("FileType", {
+vim.api.nvim_create_autocmd('FileType', {
   callback = function(args)
     if vim.b[args.buf].ts_highlight then
-      vim.bo[args.buf].syntax = "ON"
+      vim.bo[args.buf].syntax = 'ON'
     end
   end,
 })
