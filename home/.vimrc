@@ -9,7 +9,7 @@ se nowrap
 
 " behavior options
 se fileencodings=ucs-bom,utf-8,euc-jp,cp932,default,latin1
-se foldlevelstart=99 foldmethod=indent
+se foldlevel=99 foldmethod=indent
 se ignorecase smartcase
 se mouse=
 se scrolloff=5 sidescrolloff=5
@@ -21,6 +21,7 @@ se smartindent
 
 " keymap
 no q <Nop>
+no Q <Cmd>cal Bw()<CR>
 no <Space> :
 no <C-C> <Esc>
 ino <C-C> <Esc>
@@ -39,6 +40,20 @@ no! <C-B> <Left>
 no! <C-D> <Del>
 ino <C-K> <C-\><C-O>D
 cno <C-K> <C-\>estrpart(getcmdline(),0,getcmdpos()-1)<CR>
+
+" abbr
+ca h tab h
+
+" bw
+fu Bw()
+  if tabpagenr()>1|tabc|el
+    cons listed = getbufinfo({'buflisted':1})
+    if len(listed)<=1|bw|el
+      if bufnr('%')!=listed[-1].bufnr|bn|el|bp|en
+      bw#
+    en
+  en
+endf
 
 " no auto comment
 au FileType * setl formatoptions-=cro
